@@ -193,7 +193,26 @@ header{box-shadow:none}
 .sts .cd{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--ink);box-shadow:none}
 .sts .cd b{color:var(--ink)}
 .lt{margin:0;color:var(--mut);font-size:14px;font-weight:600;line-height:1.4}
-</style></head><body><div id="app"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>
+</style><style id="logo-fx">/* نجم: كروم + كروم سايح. الحركة كانت واقفة لأن !important على background بيلغي الـ keyframes، فبقت الحركة على متغيّرات مش متأثرة. امسح البلوك ده لو عايز ترجّع القديم */
+@property --njx{syntax:'<percentage>';inherits:false;initial-value:-40%}
+@property --njy{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes njsheen{0%,28%{--njx:-40%}72%,100%{--njx:140%}}
+@keyframes njflow{from{--njy:0}to{--njy:1}}
+:root[data-lf*=chrome] .logo,:root[data-lf*=liquid] .logo{
+  background:
+    linear-gradient(108deg,transparent calc(var(--njx,-40%) - 15%),rgba(255,255,255,.92) var(--njx,-40%),transparent calc(var(--njx,-40%) + 15%)) 0 0/100% 100% no-repeat,
+    linear-gradient(180deg,#dadada 0,#c4c4c4 12%,#909090 28%,#424242 43%,#0b0b0b 50%,#4b4b4b 56%,#949494 68%,#cbcbcb 84%,#dadada 100%) 0 calc(var(--njy,0)*1.8em - .1em)/100% 1.8em repeat-y!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:.5px rgba(8,8,8,.85);
+  filter:drop-shadow(0 1px .4px rgba(255,255,255,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.3))
+}
+:root[data-lf*=liquid] .logo{filter:url(#njl) drop-shadow(0 1px .4px rgba(255,255,255,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+:root[data-lf=chrome] .logo{animation:njsheen 6s ease-in-out infinite alternate!important}
+:root[data-lf=chromespin] .logo{animation:njsheen 6s ease-in-out infinite alternate,njspin 6s cubic-bezier(.6,0,.3,1) infinite!important}
+:root[data-lf=liquid] .logo{animation:njsheen 4s ease-in-out infinite alternate,njflow 3.2s linear infinite!important}
+:root[data-lf=liquidspin] .logo{animation:njsheen 4s ease-in-out infinite alternate,njflow 3.2s linear infinite,njspin 6s cubic-bezier(.6,0,.3,1) infinite!important}
+@media(prefers-reduced-motion:reduce){:root[data-lf] .logo{animation:none!important}}</style></head><body><div id="app"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>
 const SB_URL="https://ypxguolyfejvphialvsm.supabase.co",SB_KEY="sb_publishable_M9l49LIVJTjs4W4KmJgP0Q_Yy5FZd1r";
 const $=s=>document.querySelector(s),R=$("#app");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -361,4 +380,4 @@ setInterval(async()=>{if(!db||document.hidden||!$("#unm"))return;await pullUn();
  if(!db)return R.innerHTML=`<p class="mt">حط SB_URL و SB_KEY في أول السكربت جوه admin.html، وتأكد إنك فاتح الصفحة وفي نت.</p>`;
  const {data}=await db.auth.getSession();data.session?enter():login();
 })();
-</script><script>(function(){var K=[["classic","كلاسيك"],["glass","زجاجي"],["neo","نيومورف"],["brutal","جريء"],["aurora","أورورا"]],r=document.documentElement,b=document.createElement("button"),p=document.createElement("div");b.id="skb";b.type="button";b.textContent="شكل اللوحة";p.id="skp";p.hidden=true;function cur(){return r.getAttribute("data-ads")||"classic"}function paint(){p.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.v==cur())})}K.forEach(function(k){var x=document.createElement("button");x.type="button";x.dataset.v=k[0];x.textContent=k[1];x.onclick=function(){r.setAttribute("data-ads",k[0]);try{localStorage.setItem("ads",k[0])}catch(e){}paint();p.hidden=true};p.append(x)});b.onclick=function(){p.hidden=!p.hidden;paint()};document.body.append(p,b)})()</script><script>Object.assign(A,{mn(){const d=$("#dr");if(d)d.hidden=!d.hidden},cacx(){delete S.cac;cac();const u=$("#uac");if(u)u.dataset.s="";toast("اتشال اللون المخصص. دوس «حفظ الواجهة»")},tpl(v){const t=TPL.find(x=>x[0]==v);if(!t)return;PK.th=t[2];PK.sty=t[3];PK.fnt=t[4];body();toast("اتختار قالب "+t[1]+" للمتجر. دوس «حفظ الواجهة»")}});document.addEventListener("click",e=>{if(e.target.closest("#dr .dpn [data-a]")){const d=$("#dr");if(d)d.hidden=true}});document.body.style.overflow=""</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="njl" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="9s" values=".012 .03;.022 .016;.012 .03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg></body></html>
+</script><script>(function(){var K=[["classic","كلاسيك"],["glass","زجاجي"],["neo","نيومورف"],["brutal","جريء"],["aurora","أورورا"]],r=document.documentElement,b=document.createElement("button"),p=document.createElement("div");b.id="skb";b.type="button";b.textContent="شكل اللوحة";p.id="skp";p.hidden=true;function cur(){return r.getAttribute("data-ads")||"classic"}function paint(){p.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.dataset.v==cur())})}K.forEach(function(k){var x=document.createElement("button");x.type="button";x.dataset.v=k[0];x.textContent=k[1];x.onclick=function(){r.setAttribute("data-ads",k[0]);try{localStorage.setItem("ads",k[0])}catch(e){}paint();p.hidden=true};p.append(x)});b.onclick=function(){p.hidden=!p.hidden;paint()};document.body.append(p,b)})()</script><script>Object.assign(A,{mn(){const d=$("#dr");if(d)d.hidden=!d.hidden},cacx(){delete S.cac;cac();const u=$("#uac");if(u)u.dataset.s="";toast("اتشال اللون المخصص. دوس «حفظ الواجهة»")},tpl(v){const t=TPL.find(x=>x[0]==v);if(!t)return;PK.th=t[2];PK.sty=t[3];PK.fnt=t[4];body();toast("اتختار قالب "+t[1]+" للمتجر. دوس «حفظ الواجهة»")}});document.addEventListener("click",e=>{if(e.target.closest("#dr .dpn [data-a]")){const d=$("#dr");if(d)d.hidden=true}});document.body.style.overflow=""</script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="njl" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".016 .04" numOctaves="1" seed="7" result="n"><animate attributeName="baseFrequency" dur="7s" values=".016 .04;.028 .024;.016 .04" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg></body></html>
